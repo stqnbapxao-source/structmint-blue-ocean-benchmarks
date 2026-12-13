@@ -31,7 +31,7 @@
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={\n  \"demoMode\": false,\n  \"targets\": [\n    { \"url\": \"https://example.org/vi\", \"locale\": \"vi\" }\n  ],\n  \"verifyRepair\": true,\n  \"includeCleanSelectors\": false,\n  \"maxPages\": 5\n}"
+        "jsonBody": "={\n  \"demoMode\": false,\n  \"targets\": [\n    { \"url\": \"https://stqnbapxao-source.github.io/structmint-blue-ocean-benchmarks/samples/audit-vi-sample.html\", \"locale\": \"vi\" }\n  ],\n  \"verifyRepair\": true,\n  \"includeCleanSelectors\": false,\n  \"maxPages\": 5\n}"
       },
       "id": "apify-font-audit",
       "name": "Audit Localized Font Fallback (Apify)",

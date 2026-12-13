@@ -31,7 +31,7 @@
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={\n  \"demoMode\": false,\n  \"chartPairs\": [\n    {\n      \"pairId\": \"HOODIE-US-EU\",\n      \"sku\": \"HH-420\",\n      \"reference\": { \"market\": \"US\", \"url\": \"https://raw.githubusercontent.com/stqnbapxao-source/structmint-blue-ocean-benchmarks/main/samples/us-hoodie-chart.html\" },\n      \"target\": { \"market\": \"EU\", \"url\": \"https://raw.githubusercontent.com/stqnbapxao-source/structmint-blue-ocean-benchmarks/main/samples/eu-hoodie-chart.html\" }\n    }\n  ],\n  \"referenceMarket\": \"US\",\n  \"toleranceCm\": 0.5,\n  \"includeCleanPairs\": false,\n  \"maxPairs\": 50\n}"
+        "jsonBody": "={\n  \"demoMode\": false,\n  \"chartPairs\": [\n    {\n      \"pairId\": \"HOODIE-US-EU\",\n      \"sku\": \"HH-420\",\n      \"reference\": { \"market\": \"US\", \"url\": \"https://stqnbapxao-source.github.io/structmint-blue-ocean-benchmarks/samples/us-hoodie-chart.html\" },\n      \"target\": { \"market\": \"EU\", \"url\": \"https://stqnbapxao-source.github.io/structmint-blue-ocean-benchmarks/samples/eu-hoodie-chart.html\" }\n    }\n  ],\n  \"referenceMarket\": \"US\",\n  \"toleranceCm\": 0.5,\n  \"includeCleanPairs\": false,\n  \"maxPairs\": 50\n}"
       },
       "id": "apify-size-parity",
       "name": "Reconcile US vs EU Size Charts (Apify)",

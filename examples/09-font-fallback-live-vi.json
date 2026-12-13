@@ -1,0 +1,12 @@
+{
+  "demoMode": false,
+  "targets": [
+    {
+      "url": "https://stqnbapxao-source.github.io/structmint-blue-ocean-benchmarks/samples/audit-vi-sample.html",
+      "locale": "vi"
+    }
+  ],
+  "verifyRepair": true,
+  "includeCleanSelectors": true,
+  "maxPages": 3
+}

@@ -1,0 +1,21 @@
+{
+  "demoMode": false,
+  "chartPairs": [
+    {
+      "pairId": "HOODIE-US-EU",
+      "sku": "HH-420",
+      "reference": {
+        "market": "US",
+        "url": "https://stqnbapxao-source.github.io/structmint-blue-ocean-benchmarks/samples/us-hoodie-chart.html"
+      },
+      "target": {
+        "market": "EU",
+        "url": "https://stqnbapxao-source.github.io/structmint-blue-ocean-benchmarks/samples/eu-hoodie-chart.html"
+      }
+    }
+  ],
+  "referenceMarket": "US",
+  "toleranceCm": 0.5,
+  "includeCleanPairs": true,
+  "maxPairs": 50
+}

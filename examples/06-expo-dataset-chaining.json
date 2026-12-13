@@ -1,0 +1,9 @@
+{
+  "demoMode": false,
+  "floorplanUrl": "https://example.expofp.com/",
+  "sourceType": "expofp",
+  "targetDatasetId": "REPLACE_WITH_EXHIBITOR_SCRAPER_DATASET_ID",
+  "repCount": 3,
+  "maxBooths": 500,
+  "maxTargets": 0
+}

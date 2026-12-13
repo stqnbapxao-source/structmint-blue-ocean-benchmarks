@@ -1,0 +1,19 @@
+{
+  "demoMode": false,
+  "baseDrawingUrls": [
+    "https://example.org/bid/A-001-cover-and-floor-plans.pdf"
+  ],
+  "addenda": [
+    {
+      "label": "Addendum 1",
+      "pdfUrls": [
+        "https://example.org/bid/addendum-01.pdf"
+      ],
+      "issuedDate": "2026-12-01"
+    }
+  ],
+  "includeResolved": true,
+  "includeOrphanDetails": true,
+  "checkCoverIndex": true,
+  "maxPages": 100
+}

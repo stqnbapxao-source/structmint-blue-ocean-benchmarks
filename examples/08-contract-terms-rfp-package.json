@@ -1,0 +1,14 @@
+{
+  "demoMode": false,
+  "mainDocumentUrl": "https://example.org/rfp/master-services-agreement.pdf",
+  "schedules": [
+    {
+      "label": "Schedule A - SLA",
+      "url": "https://example.org/rfp/schedule-a-sla.docx",
+      "format": "docx"
+    }
+  ],
+  "includeResolved": true,
+  "includeOrphanDefinitions": true,
+  "maxPdfPages": 150
+}

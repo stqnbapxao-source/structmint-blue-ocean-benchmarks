@@ -16,10 +16,21 @@ Every tool includes **two $0 built-in demo presets** on Apify Store, **no actor-
 Want us to verify 1 public floor plan, construction PDF, RFP packet, localized page URL, or apparel size-chart pair for free before you run a batch?
 - **[Open Issue #1 — Free Public Verification Check](https://github.com/stqnbapxao-source/structmint-blue-ocean-benchmarks/issues/1)**
 
-## Ready-to-Run Payloads, Workflows & Fixtures
-- **Starter `$0` Demo Payloads:** [`examples/`](examples/) (`01`–`05`)
+## Live GitHub Pages HTML Fixtures (`text/html`)
+Ready-to-run `text/html` test pages served directly via GitHub Pages (safe for headless Chromium & HTTP HTML extractors):
+- **US Hoodie Size Chart (Inches, Garment Base):** [us-hoodie-chart.html](https://stqnbapxao-source.github.io/structmint-blue-ocean-benchmarks/samples/us-hoodie-chart.html)
+- **EU Hoodie Size Chart (CM, Mixed Flat-Lay & Typo Defects):** [eu-hoodie-chart.html](https://stqnbapxao-source.github.io/structmint-blue-ocean-benchmarks/samples/eu-hoodie-chart.html)
+- **Vietnamese Subsetting & Unicode Fallback Fixture:** [audit-vi-sample.html](https://stqnbapxao-source.github.io/structmint-blue-ocean-benchmarks/samples/audit-vi-sample.html)
+
+## Ready-to-Run Payloads, Dataset Chaining & n8n Workflows
+- **Starter `$0` Demo Payloads:** [`examples/01..05`](examples/) (safe zero-cost presets for all 5 Actors)
+- **Upstream Dataset Chaining & Live Input Examples:**
+  - [`examples/06-expo-dataset-chaining.json`](examples/06-expo-dataset-chaining.json) — Pipe any existing Apify exhibitor scraper `targetDatasetId` into `expo-floor-team-allocator`
+  - [`examples/07-drawing-closure-bid-package.json`](examples/07-drawing-closure-bid-package.json) — Base bid PDFs + sequential `addenda` input structure
+  - [`examples/08-contract-terms-rfp-package.json`](examples/08-contract-terms-rfp-package.json) — Main contract PDF + `.docx` schedules input structure
+  - [`examples/09-font-fallback-live-vi.json`](examples/09-font-fallback-live-vi.json) — Live target pointing at our hosted `audit-vi-sample.html`
+  - [`examples/10-size-chart-parity-hoodie-pair.json`](examples/10-size-chart-parity-hoodie-pair.json) — Live target pair comparing US vs EU hoodie HTML size charts
 - **Importable n8n Workflows:** [`workflows/n8n-localized-font-fallback-qa.json`](workflows/n8n-localized-font-fallback-qa.json), [`workflows/n8n-apparel-size-chart-parity-batch.json`](workflows/n8n-apparel-size-chart-parity-batch.json)
-- **Public HTML Fixtures:** [`samples/us-hoodie-chart.html`](samples/us-hoodie-chart.html), [`samples/eu-hoodie-chart.html`](samples/eu-hoodie-chart.html), [`samples/audit-vi-sample.html`](samples/audit-vi-sample.html)
 
 ## Engineering Deep Dives
 - **Font Fallback (Chromium CDP + WOFF2 + HarfBuzz):** [Dev.to](https://dev.to/structmint/catching-diacritic-font-fallback-before-launch-headless-chromium-cdp-woff2-cmap-harfbuzz-4me1) · [Hashnode](https://structmint.hashnode.dev/catching-diacritic-font-fallback-before-launch-headless-chromium-cdp-woff2-cmap-harfbuzz-diagnostics)
