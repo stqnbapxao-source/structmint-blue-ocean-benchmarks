@@ -1,0 +1,6 @@
+{
+  "demoMode": true,
+  "verifyRepair": true,
+  "includeCleanSelectors": true,
+  "maxPages": 3
+}

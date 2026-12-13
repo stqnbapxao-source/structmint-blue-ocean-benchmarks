@@ -1,0 +1,8 @@
+{
+  "demoMode": true,
+  "demoScenario": "us_eu_showcase",
+  "includeCleanPairs": true,
+  "referenceMarket": "US",
+  "toleranceCm": 0.5,
+  "maxPairs": 50
+}

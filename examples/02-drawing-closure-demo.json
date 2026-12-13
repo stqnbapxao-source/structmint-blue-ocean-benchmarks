@@ -1,0 +1,7 @@
+{
+  "demoMode": true,
+  "includeResolved": true,
+  "includeOrphanDetails": true,
+  "checkCoverIndex": true,
+  "maxPages": 100
+}

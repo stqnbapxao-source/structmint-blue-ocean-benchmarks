@@ -1,0 +1,62 @@
+{
+  "name": "StructMint Apparel Size-Chart Parity Batch Audit",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "trigger-manual",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/structmint~apparel-size-chart-parity/run-sync-get-dataset-items?memory=512&maxTotalChargeUsd=3.00",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{$env.APIFY_API_TOKEN}}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"demoMode\": false,\n  \"chartPairs\": [\n    {\n      \"pairId\": \"HOODIE-US-EU\",\n      \"sku\": \"HH-420\",\n      \"reference\": { \"market\": \"US\", \"url\": \"https://raw.githubusercontent.com/stqnbapxao-source/structmint-blue-ocean-benchmarks/main/samples/us-hoodie-chart.html\" },\n      \"target\": { \"market\": \"EU\", \"url\": \"https://raw.githubusercontent.com/stqnbapxao-source/structmint-blue-ocean-benchmarks/main/samples/eu-hoodie-chart.html\" }\n    }\n  ],\n  \"referenceMarket\": \"US\",\n  \"toleranceCm\": 0.5,\n  \"includeCleanPairs\": false,\n  \"maxPairs\": 50\n}"
+      },
+      "id": "apify-size-parity",
+      "name": "Reconcile US vs EU Size Charts (Apify)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Reconcile US vs EU Size Charts (Apify)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

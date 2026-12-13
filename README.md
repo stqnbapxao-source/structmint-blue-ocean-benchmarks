@@ -12,6 +12,15 @@ Every tool includes **two $0 built-in demo presets** on Apify Store, **no actor-
 | **Localized Website Font Fallback & Subset Repair Map** | Inspects Chromium `CSS.getPlatformFontsForNode` + WOFF2 `cmap` & HarfBuzz shaping for diacritic fallback, emitting verified CSS patches | `100/100` real Chromium cases (`1.0` precision/recall, `14/14` live CSS repairs verified) | **$0.75 USD** / audited page-locale | [Open Store & Demos](https://apify.com/structmint/localized-font-fallback-map) |
 | **Apparel Size Chart Cross-Market Parity Reconciler** | Separates garment vs body specs and flat-lay vs circumference widths in exact `Decimal` cm intervals; dedups identical charts for `$0` | `100/100` labeled cases (`1.0` precision/recall, `156/156` tests, `0` duplicates) | **$0.30 USD** / unique chart pair | [Open Store & Demos](https://apify.com/structmint/apparel-size-chart-parity) |
 
-## Included Public Samples
-- [US Heavyweight Hoodie Size Chart Fixture](samples/us-hoodie-chart.html)
-- [EU Heavyweight Hoodie Size Chart Fixture](samples/eu-hoodie-chart.html)
+## Free Public Sample Verification
+Want us to verify 1 public floor plan, construction PDF, RFP packet, localized page URL, or apparel size-chart pair for free before you run a batch?
+- **[Open Issue #1 — Free Public Verification Check](https://github.com/stqnbapxao-source/structmint-blue-ocean-benchmarks/issues/1)**
+
+## Ready-to-Run Payloads, Workflows & Fixtures
+- **Starter `$0` Demo Payloads:** [`examples/`](examples/) (`01`–`05`)
+- **Importable n8n Workflows:** [`workflows/n8n-localized-font-fallback-qa.json`](workflows/n8n-localized-font-fallback-qa.json), [`workflows/n8n-apparel-size-chart-parity-batch.json`](workflows/n8n-apparel-size-chart-parity-batch.json)
+- **Public HTML Fixtures:** [`samples/us-hoodie-chart.html`](samples/us-hoodie-chart.html), [`samples/eu-hoodie-chart.html`](samples/eu-hoodie-chart.html), [`samples/audit-vi-sample.html`](samples/audit-vi-sample.html)
+
+## Engineering Deep Dives
+- **Font Fallback (Chromium CDP + WOFF2 + HarfBuzz):** [Dev.to](https://dev.to/structmint/catching-diacritic-font-fallback-before-launch-headless-chromium-cdp-woff2-cmap-harfbuzz-4me1) · [Hashnode](https://structmint.hashnode.dev/catching-diacritic-font-fallback-before-launch-headless-chromium-cdp-woff2-cmap-harfbuzz-diagnostics)
+- **Apparel Size-Chart Parity (`Decimal` Intervals & Dedup):** [Dev.to](https://dev.to/structmint/reconciling-cross-market-apparel-size-charts-without-inch-to-cm-false-positives-p4m) · [Hashnode](https://structmint.hashnode.dev/reconciling-cross-market-apparel-size-charts-without-inch-to-cm-false-positives)

@@ -1,0 +1,6 @@
+{
+  "demoMode": true,
+  "includeResolved": true,
+  "includeOrphanDefinitions": true,
+  "maxPdfPages": 150
+}
