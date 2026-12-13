@@ -36,3 +36,27 @@ Ready-to-run `text/html` test pages served directly via GitHub Pages (safe for h
 - **Font Fallback (Chromium CDP + WOFF2 + HarfBuzz):** [Dev.to](https://dev.to/structmint/catching-diacritic-font-fallback-before-launch-headless-chromium-cdp-woff2-cmap-harfbuzz-4me1) · [Hashnode](https://structmint.hashnode.dev/catching-diacritic-font-fallback-before-launch-headless-chromium-cdp-woff2-cmap-harfbuzz-diagnostics)
 - **Apparel Size-Chart Parity (`Decimal` Intervals & Dedup):** [Dev.to](https://dev.to/structmint/reconciling-cross-market-apparel-size-charts-without-inch-to-cm-false-positives-p4m) · [Hashnode](https://structmint.hashnode.dev/reconciling-cross-market-apparel-size-charts-without-inch-to-cm-false-positives)
 - **Expo Floor Plans, Drawing Addenda & RFP Graphs ($20–$25):** [Dev.to](https://dev.to/structmint/auditing-expo-floor-plans-construction-drawing-addenda-and-multi-schedule-rfps-without-llm-j11) · [Hashnode](https://structmint.hashnode.dev/auditing-expo-floor-plans-construction-drawing-addenda-and-multi-schedule-rfps-without-llm-guesswork)
+- **Why "40 in -> 102 cm" Breaks Cross-Market Size QA (and Why Webfonts Hide Missing Diacritics on macOS):** [Dev.to](https://dev.to/structmint/why-40-in-102-cm-breaks-cross-market-size-qa-and-why-webfonts-hide-missing-diacritics-on-5c8j) · [Hashnode](https://structmint.hashnode.dev/why-40-in-102-cm-breaks-cross-market-size-qa-and-why-webfonts-hide-missing-diacritics-on-macos)
+
+## Connect via Live Remote MCP (v1.3.0 — 14 Tools) & Dify Marketplace
+
+All 5 Blue-Ocean tools are live inside our dedicated Cloudflare Edge MCP gateway alongside 8 core B2B utilities and the free zero-auth preview tool:
+
+- **Streamable HTTP Endpoint (`v1.3.0`, 14 tools):** `https://structmint-mcp.denkiz-aurora-web.workers.dev/mcp` (`initialize` and `tools/list` require zero auth; execution uses your Apify token with `$0` `demoMode: true` defaults and built-in `maxTotalChargeUsd` spend caps)
+- **Discovery Server Card (`SEP-1649`):** `https://structmint-mcp.denkiz-aurora-web.workers.dev/.well-known/mcp/server-card.json`
+- **Glama Connector Listing:** [StructMint Media, Audio & PDF Automation MCP](https://glama.ai/mcp/connectors/io.github.stqnbapxao-source/structmint-media-pdf-mcp)
+- **Official Dify Marketplace (`structmint/structmint_automation`):** [Dify Plugin Listing](https://marketplace.dify.ai/plugin/structmint/structmint_automation) (`v0.3.0` adding all 5 Blue-Ocean tools in [PR #4271](https://github.com/langgenius/dify-plugins/pull/4271))
+
+```json
+{
+  "mcpServers": {
+    "structmint": {
+      "type": "http",
+      "url": "https://structmint-mcp.denkiz-aurora-web.workers.dev/mcp",
+      "headers": {
+        "Authorization": "Bearer ${APIFY_TOKEN}"
+      }
+    }
+  }
+}
+```
