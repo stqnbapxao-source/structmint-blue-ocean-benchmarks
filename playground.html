@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>StructMint Zero-Token MCP v1.3.0 &amp; Blue-Ocean Interactive Playground</title>
+  <meta name="description" content="Test StructMint Remote MCP v1.3.0 (14 deterministic tools) in-browser at $0 cost with no API key required, run live CSV SKU key-collision checks, and launch free $0 Apify Store demos." />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090e1a;
+      --card: #111827;
+      --card-2: #0f172a;
+      --border: #1f2937;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --accent-ink: #022c22;
+      --code-bg: #050811;
+      --pill-bg: #172554;
+      --pill-text: #93c5fd;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top right, #064e3b24, transparent 42%), var(--bg);
+      color: var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.55;
+    }
+    a { color: #34d399; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    main { max-width: 1040px; margin: 0 auto; padding: 32px 20px 64px; }
+    header { margin-bottom: 28px; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #064e3b88;
+      color: #6ee7b7;
+      border: 1px solid #065f46;
+    }
+    .badge.secondary {
+      background: var(--pill-bg);
+      color: var(--pill-text);
+      border-color: #1e3a8a;
+    }
+    h1 { margin: 0 0 10px; font-size: clamp(1.55rem, 3vw, 2.2rem); letter-spacing: -0.02em; }
+    h2 { margin: 0 0 10px; font-size: 1.2rem; }
+    h3 { margin: 0 0 6px; font-size: 1rem; }
+    .lead { color: var(--muted); max-width: 78ch; margin: 0 0 16px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; align-items: center; }
+    button {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border: 0;
+      border-radius: 8px;
+      padding: 10px 15px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    button:hover { background: var(--accent-hover); }
+    button.secondary {
+      background: #1f2937;
+      color: var(--text);
+      border: 1px solid #374151;
+    }
+    button.secondary:hover { background: #374151; }
+    button:disabled { opacity: 0.6; cursor: wait; }
+    .status { font-size: 13px; color: var(--muted); }
+    pre, textarea, input[type="text"] {
+      width: 100%;
+      background: var(--code-bg);
+      color: #e5e7eb;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+    }
+    pre { margin: 10px 0 0; overflow-x: auto; max-height: 360px; white-space: pre-wrap; word-break: break-word; }
+    textarea { min-height: 138px; resize: vertical; }
+    label { display: block; font-size: 13px; font-weight: 600; color: #d1d5db; margin: 10px 0 6px; }
+    .tool-grid, .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .tool-item, .product-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .tool-name {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: #34d399;
+      word-break: break-word;
+    }
+    .tool-desc { font-size: 13px; color: var(--muted); margin: 4px 0 0; }
+    .price-pill {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fcd34d;
+      background: #451a0366;
+      border: 1px solid #92400e;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+    .btn-link {
+      display: inline-block;
+      background: #064e3b;
+      color: #ecfdf5;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+      border: 1px solid #047857;
+    }
+    .btn-link:hover { background: #047857; text-decoration: none; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 760px) { .two-col { grid-template-columns: 1fr; } }
+    footer { margin-top: 28px; color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 16px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="badge-row">
+        <span class="badge">Remote MCP v1.3.0 LIVE · 14 Tools</span>
+        <span class="badge secondary">Dify Marketplace v0.3.0 LIVE</span>
+        <span class="badge secondary">$0/mo Subscription · $0 Built-in Store Demos</span>
+      </div>
+      <h1>StructMint Zero-Token Remote MCP &amp; Demo Playground</h1>
+      <p class="lead">
+        Inspect our live Cloudflare Streamable HTTP MCP endpoint directly in your browser with zero API keys, zero credit burn, and full schema transparency—or launch two free <strong>$0 built-in demo presets</strong> on any of our five Blue-Ocean Apify tools.
+      </p>
+      <div class="controls">
+        <a class="btn-link" href="./">← Back to Verified Benchmarks &amp; Fixtures</a>
+        <a class="btn-link" href="https://github.com/stqnbapxao-source/structmint-blue-ocean-benchmarks/issues/1" target="_blank" rel="noopener">Free 1-URL Public Sample Check (Issue #1)</a>
+        <a class="btn-link" href="https://marketplace.dify.ai/plugin/structmint/structmint_automation" target="_blank" rel="noopener">Official Dify Plugin v0.3.0</a>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>1. Live Remote MCP v1.3.0 Explorer (Zero Auth, $0)</h2>
+      <p class="status">Endpoint: <code>https://structmint-mcp.denkiz-aurora-web.workers.dev/mcp</code></p>
+      <div class="controls">
+        <button id="btn-discover" type="button">Test initialize + tools/list ($0)</button>
+        <button id="btn-card" type="button" class="secondary">Inspect SEP-1649 Server Card</button>
+        <span id="discover-status" class="status">Ready.</span>
+      </div>
+      <div id="tool-grid" class="tool-grid" aria-live="polite"></div>
+      <pre id="discover-raw" hidden></pre>
+    </section>
+
+    <section class="card">
+      <h2>2. Free In-Browser CSV Key &amp; Leading-Zero SKU Preview (`structmint_catalog_preview`, $0)</h2>
+      <p class="status">Runs live on Cloudflare edge without an Apify token or Actor run—spots scientific notation risk, duplicate key collisions, and row counts before you process batches.</p>
+      <label for="preview-keys">Dedupe Keys (comma-separated):</label>
+      <input id="preview-keys" type="text" value="sku, Image Src" />
+      <label for="preview-csv">CSV Input:</label>
+      <textarea id="preview-csv">source,sku,Image Src,title,alt
+supplier,00105,https://example.invalid/front.jpg,Mug,Front view
+store,105,https://example.invalid/front.jpg,Cup,Blue cup
+store,00105,https://example.invalid/front.jpg,Café mug,
+supplier,0007,https://example.invalid/side.jpg,"Plate, small",Side view
+store,7,https://example.invalid/side.jpg,Bowl,
+store,9007199254740993,https://example.invalid/large.jpg,Serving tray,</textarea>
+      <div class="controls">
+        <button id="btn-preview" type="button">Run structmint_catalog_preview ($0)</button>
+        <span id="preview-status" class="status">Ready.</span>
+      </div>
+      <pre id="preview-output">Click "Run structmint_catalog_preview ($0)" to inspect key collisions live.</pre>
+    </section>
+
+    <section class="card">
+      <h2>3. Standalone Blue-Ocean Apify Utilities ($0 Built-in Demos, $0 Start Fee)</h2>
+      <p class="status">Every utility ships two safe <code>demoMode: true</code> presets on Apify Store, deterministic geometry/AST/Chromium verification, and single-event flat pricing when running real external payloads.</p>
+      <div class="product-grid">
+        <article class="product-card">
+          <div>
+            <span class="price-pill">$25 USD / show plan · 2 free $0 demos</span>
+            <h3>Trade Show Booth Coverage &amp; Route Team Allocator</h3>
+            <p class="tool-desc">Obstacle-aware ExpoFP / floor-plan aisle graph + balanced territories for 1–8 field reps (58.5%–83.3% shorter walks, 0 overlaps, 9/10 benchmark pass).</p>
+          </div>
+          <a class="btn-link" href="https://apify.com/structmint/expo-floor-team-allocator" target="_blank" rel="noopener">Open Store &amp; $0 Demos →</a>
+        </article>
+
+        <article class="product-card">
+          <div>
+            <span class="price-pill">$25 USD / bid package · 2 free $0 demos</span>
+            <h3>Construction Drawing Addendum &amp; Detail Closure Checker</h3>
+            <p class="tool-desc">Traces detail/sheet callouts deterministically across base bid PDFs and up to 3 addenda before bid day (100/100 accuracy, 1.0 precision/recall).</p>
+          </div>
+          <a class="btn-link" href="https://apify.com/structmint/drawing-reference-closure" target="_blank" rel="noopener">Open Store &amp; $0 Demos →</a>
+        </article>
+
+        <article class="product-card">
+          <div>
+            <span class="price-pill">$20 USD / package · 2 free $0 demos</span>
+            <h3>Contract &amp; RFP Defined-Terms &amp; Cross-Ref Auditor</h3>
+            <p class="tool-desc">Builds a deterministic PDF + DOCX schedule AST to catch undefined capitalized terms, circular definitions, and dangling clauses (100/100 test accuracy).</p>
+          </div>
+          <a class="btn-link" href="https://apify.com/structmint/contract-defined-terms-crossref-auditor" target="_blank" rel="noopener">Open Store &amp; $0 Demos →</a>
+        </article>
+
+        <article class="product-card">
+          <div>
+            <span class="price-pill">$0.75 USD / page-locale · 2 free $0 demos</span>
+            <h3>Localized Website Font Fallback &amp; Subset Repair Map</h3>
+            <p class="tool-desc">Audits headless Chromium platform fonts + WOFF2 cmap/HarfBuzz shaping for diacritic fallback, emitting live-verified minimal @font-face repair CSS.</p>
+          </div>
+          <a class="btn-link" href="https://apify.com/structmint/localized-font-fallback-map" target="_blank" rel="noopener">Open Store &amp; $0 Demos →</a>
+        </article>
+
+        <article class="product-card">
+          <div>
+            <span class="price-pill">$0.30 USD / unique pair · 2 free $0 demos</span>
+            <h3>Apparel Size Chart Cross-Market Parity Reconciler</h3>
+            <p class="tool-desc">Separates garment vs body specs and flat-lay vs circumference widths in exact Decimal cm intervals across US/UK/EU/JP; dedups duplicates for $0.</p>
+          </div>
+          <a class="btn-link" href="https://apify.com/structmint/apparel-size-chart-parity" target="_blank" rel="noopener">Open Store &amp; $0 Demos →</a>
+        </article>
+
+        <article class="product-card">
+          <div>
+            <span class="price-pill">$0.20–$0.30 / 1k rows · $0.01 sample cap</span>
+            <h3>CSV/JSON/Excel Dedupe Normalizer (Build 1.0.18)</h3>
+            <p class="tool-desc">Order-independent priorityField/priorityOrder source precedence and strict OOXML @ Text SKU cells (preserves 00105, 0007, and 16-digit IDs cleanly).</p>
+          </div>
+          <a class="btn-link" href="https://apify.com/structmint/dataset-lead-dedupe-normalizer" target="_blank" rel="noopener">Open Store &amp; Benchmarks →</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="card two-col">
+      <div>
+        <h2>4. Connect Claude Desktop / Cursor / VS Code</h2>
+        <p class="status">Zero auth for discovery; add your free-tier Apify token (includes $5/mo starter credit) for Actor runs with hard <code>maxTotalChargeUsd</code> spend caps.</p>
+        <pre id="mcp-json-config">{
+  "mcpServers": {
+    "structmint": {
+      "type": "http",
+      "url": "https://structmint-mcp.denkiz-aurora-web.workers.dev/mcp",
+      "headers": {
+        "Authorization": "Bearer ${APIFY_TOKEN}"
+      }
+    }
+  }
+}</pre>
+        <div class="controls">
+          <button id="btn-copy-json" type="button" class="secondary">Copy MCP JSON</button>
+          <span id="copy-status" class="status"></span>
+        </div>
+      </div>
+      <div>
+        <h2>5. Hosted HTML Fixtures &amp; Integrations</h2>
+        <ul>
+          <li><a href="samples/us-hoodie-chart.html" target="_blank" rel="noopener">US Hoodie Size Chart HTML Fixture</a></li>
+          <li><a href="samples/eu-hoodie-chart.html" target="_blank" rel="noopener">EU Hoodie Size Chart HTML Fixture</a></li>
+          <li><a href="samples/audit-vi-sample.html" target="_blank" rel="noopener">Vietnamese Webfont Subset Fixture</a></li>
+          <li><a href="https://glama.ai/mcp/connectors/io.github.stqnbapxao-source/structmint-media-pdf-mcp" target="_blank" rel="noopener">Glama Connector Listing (Grade A)</a></li>
+          <li><a href="https://github.com/stqnbapxao-source/structmint-b2b-automation-kit" target="_blank" rel="noopener">Companion MIT Kit (n8n, Make &amp; MCP)</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      <span>StructMint · Zero-Subscription Deterministic Automation</span>
+      <a href="https://apify.com/structmint" target="_blank" rel="noopener">Apify Creator Storefront</a>
+      <a href="https://x.com/BapxaoStqn" target="_blank" rel="noopener">X (@BapxaoStqn)</a>
+      <a href="https://dev.to/structmint" target="_blank" rel="noopener">Dev.to Engineering Benchmarks</a>
+    </footer>
+  </main>
+
+  <script>
+    const MCP_URL = "https://structmint-mcp.denkiz-aurora-web.workers.dev/mcp";
+    const CARD_URL = "https://structmint-mcp.denkiz-aurora-web.workers.dev/.well-known/mcp/server-card.json";
+
+    async function rpc(id, method, params) {
+      const res = await fetch(MCP_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json, text/event-stream"
+        },
+        body: JSON.stringify({ jsonrpc: "2.0", id, method, params })
+      });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.json();
+    }
+
+    document.getElementById("btn-discover").addEventListener("click", async () => {
+      const btn = document.getElementById("btn-discover");
+      const status = document.getElementById("discover-status");
+      const grid = document.getElementById("tool-grid");
+      const raw = document.getElementById("discover-raw");
+      btn.disabled = true;
+      status.textContent = "Calling initialize & tools/list...";
+      grid.textContent = "";
+      raw.hidden = true;
+      try {
+        const initRes = await rpc(1, "initialize", {
+          protocolVersion: "2025-03-26",
+          capabilities: {},
+          clientInfo: { name: "blue-ocean-playground", version: "1.0.0" }
+        });
+        const listRes = await rpc(2, "tools/list", {});
+        const tools = listRes?.result?.tools || [];
+        const srv = initRes?.result?.serverInfo || {};
+        status.textContent = "Connected to " + (srv.name || "structmint-mcp") + " v" + (srv.version || "1.3.0") + " — " + tools.length + " tools live.";
+        for (const t of tools) {
+          const card = document.createElement("div");
+          card.className = "tool-item";
+          const top = document.createElement("div");
+          const nameEl = document.createElement("div");
+          nameEl.className = "tool-name";
+          nameEl.textContent = t.name || "";
+          const descEl = document.createElement("p");
+          descEl.className = "tool-desc";
+          descEl.textContent = t.description || "";
+          top.appendChild(nameEl);
+          top.appendChild(descEl);
+          const propsEl = document.createElement("div");
+          propsEl.className = "status";
+          const keys = Object.keys(t.inputSchema?.properties || {});
+          propsEl.textContent = "Params (" + keys.length + "): " + keys.slice(0, 6).join(", ") + (keys.length > 6 ? "…" : "");
+          card.appendChild(top);
+          card.appendChild(propsEl);
+          grid.appendChild(card);
+        }
+      } catch (err) {
+        status.textContent = "Error: " + (err && err.message ? err.message : String(err));
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById("btn-card").addEventListener("click", async () => {
+      const btn = document.getElementById("btn-card");
+      const status = document.getElementById("discover-status");
+      const raw = document.getElementById("discover-raw");
+      btn.disabled = true;
+      status.textContent = "Fetching SEP-1649 server-card.json...";
+      try {
+        const res = await fetch(CARD_URL);
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        raw.textContent = JSON.stringify(data, null, 2);
+        raw.hidden = false;
+        status.textContent = "Loaded SEP-1649 server card (" + (data.tools?.length || 0) + " advertised tools).";
+      } catch (err) {
+        status.textContent = "Error: " + (err && err.message ? err.message : String(err));
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById("btn-preview").addEventListener("click", async () => {
+      const btn = document.getElementById("btn-preview");
+      const status = document.getElementById("preview-status");
+      const output = document.getElementById("preview-output");
+      const csvText = document.getElementById("preview-csv").value;
+      const keys = document.getElementById("preview-keys").value.split(",").map(s => s.trim()).filter(Boolean);
+      btn.disabled = true;
+      status.textContent = "Running edge key-collision check ($0)...";
+      try {
+        const res = await rpc(3, "tools/call", {
+          name: "structmint_catalog_preview",
+          arguments: { csvText, dedupeKeys: keys.length ? keys : ["sku"], delimiter: "auto" }
+        });
+        const text = res?.result?.content?.[0]?.text;
+        output.textContent = text ? text : JSON.stringify(res, null, 2);
+        status.textContent = "Completed at $0 cost (no Apify token used).";
+      } catch (err) {
+        output.textContent = "Request failed: " + (err && err.message ? err.message : String(err));
+        status.textContent = "Error.";
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById("btn-copy-json").addEventListener("click", async () => {
+      const status = document.getElementById("copy-status");
+      const txt = document.getElementById("mcp-json-config").textContent;
+      try {
+        await navigator.clipboard.writeText(txt);
+        status.textContent = "Copied!";
+      } catch {
+        status.textContent = "Select text above to copy.";
+      }
+    });
+  </script>
+</body>
+</html>

@@ -4,6 +4,8 @@ Five standalone, zero-subscription Apify utilities built around deterministic ge
 
 Every tool includes **two $0 built-in demo presets** on Apify Store, **no actor-start fee**, **$0 preflight rejections**, and single-event flat pricing when processing real external inputs.
 
+- **[Interactive Zero-Token MCP v1.3.0 Playground (`playground.html`)](https://stqnbapxao-source.github.io/structmint-blue-ocean-benchmarks/playground.html)** — Test all `14` tools (`tools/list`), inspect the live SEP-1649 card, and run free CSV key/SKU collision checks in-browser with no API key required.
+
 | Tool | What It Solves | Verified Benchmark | Pricing (Flat PPE, $0 Start Fee) | Free Demos & Store |
 | :--- | :--- | :--- | :--- | :--- |
 | **Trade Show Booth Coverage & Route Team Allocator** | Builds obstacle-aware walking-aisle graphs on ExpoFP / vector floor plans & partitions booths across 1–8 reps | `9/10` live plans passed (`100%` match, `58.5%–83.3%` shorter walk paths, `0` overlaps) | **$25 USD** / completed show plan | [Open Store & Demos](https://apify.com/structmint/expo-floor-team-allocator) |
