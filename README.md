@@ -45,7 +45,7 @@ All 5 Blue-Ocean tools are live inside our dedicated Cloudflare Edge MCP gateway
 - **Streamable HTTP Endpoint (`v1.3.0`, 14 tools):** `https://structmint-mcp.denkiz-aurora-web.workers.dev/mcp` (`initialize` and `tools/list` require zero auth; execution uses your Apify token with `$0` `demoMode: true` defaults and built-in `maxTotalChargeUsd` spend caps)
 - **Discovery Server Card (`SEP-1649`):** `https://structmint-mcp.denkiz-aurora-web.workers.dev/.well-known/mcp/server-card.json`
 - **Glama Connector Listing:** [StructMint Media, Audio & PDF Automation MCP](https://glama.ai/mcp/connectors/io.github.stqnbapxao-source/structmint-media-pdf-mcp)
-- **Official Dify Marketplace (`structmint/structmint_automation`):** [Dify Plugin Listing](https://marketplace.dify.ai/plugin/structmint/structmint_automation) (`v0.3.0` adding all 5 Blue-Ocean tools in [PR #4271](https://github.com/langgenius/dify-plugins/pull/4271))
+- **Official Dify Marketplace (`structmint/structmint_automation` `v0.3.0` LIVE):** [Dify Plugin Listing](https://marketplace.dify.ai/plugin/structmint/structmint_automation) (all 13 tools including all 5 Blue-Ocean Actors live via merged [PR #4271](https://github.com/langgenius/dify-plugins/pull/4271))
 
 ```json
 {
